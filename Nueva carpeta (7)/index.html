@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Futbol Gol | Elite Football Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts para un look premium -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <nav class="navbar" aria-label="Navegación principal">
+            <div class="logo">FUTBOL<span>GOL</span></div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#inicio" class="nav-item active">Inicio</a></li>
+                <li><a href="#noticias" class="nav-item">Noticias</a></li>
+                <li><a href="#partidos" class="nav-item">Partidos</a></li>
+                <li><a href="#archivo" class="nav-item">Archivo</a></li>
+                <li><a href="#equipos" class="nav-item">Equipos</a></li>
+                <li><a href="#tabla" class="nav-item">Tabla</a></li>
+            </ul>
+            <button class="menu-toggle" id="mobile-menu" aria-label="Abrir menú">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="badge">Temporada 2024/25</span>
+                <h1>Toda la pasión del fútbol <br><span class="highlight">en un solo lugar</span></h1>
+                <p>Análisis profundo, resultados en tiempo real y la cobertura más completa del deporte rey.</p>
+                <div class="hero-btns">
+                    <a href="#partidos" class="btn btn-primary">Ver Partidos</a>
+                    <a href="#noticias" class="btn btn-outline">Noticias</a>
+                </div>
+            </div>
+            <div class="next-match-card">
+                <h4>Próximo Evento</h4>
+                <div class="countdown" id="countdown">Cargando...</div>
+            </div>
+        </section>
+
+        <section id="noticias" class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Noticias <span>Destacadas</span></h2>
+                <a href="#" class="view-all">Ver todas</a>
+            </div>
+            <div class="news-grid">
+                <!-- Card 1 -->
+                <article class="news-card">
+                    <div class="news-img-container">
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=800" alt="Estadio" loading="lazy">
+                    </div>
+                    <div class="news-info">
+                        <span class="tag">MERCADO</span>
+                        <h3>Fichaje Bomba en Europa</h3>
+                        <p>Los grandes clubes se pelean por la nueva estrella sudamericana que brilla en el torneo.</p>
+                        <a href="#" class="read-more">Leer más <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </article>
+                <!-- Card 2 -->
+                <article class="news-card">
+                    <div class="news-img-container">
+                        <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&q=80&w=800" alt="Balón" loading="lazy">
+                    </div>
+                    <div class="news-info">
+                        <span class="tag">CHAMPIONS</span>
+                        <h3>Noche de Remontadas</h3>
+                        <p>Resumen épico de la jornada en la máxima competición europea.</p>
+                        <a href="#" class="read-more">Leer más <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="archivo" class="section-container bg-dark-alt">
+            <div class="section-header">
+                <h2 class="section-title">Archivo <span>Histórico</span></h2>
+                <p class="section-subtitle">Revive los encuentros legendarios en alta definición.</p>
+            </div>
+            <div class="video-grid">
+                <!-- Real Madrid vs River -->
+                <article class="video-card">
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="https://videos.footballia.net/uploads/video/source_file/90225/23_9_2003_Real_Madrid-_C.A._River_Plate__3-1__Trofeo_Bermabeu-_Partido_Completo__1_-1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <span class="tag">TROFEO BERNABÉU</span>
+                        <h3>Real Madrid vs River Plate (2003)</h3>
+                    </div>
+                </article>
+
+                <!-- Man Utd vs Estudiantes -->
+                <article class="video-card">
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="https://videos.footballia.net/uploads/video/source_file/85031/Manchester_United_1_-_1_Estudiantes_de_La_Plata___Copa_Intercontinental_1968_Vuelta_720P_HD_.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <span class="tag">INTERCONTINENTAL 1968</span>
+                        <h3>Man. United vs Estudiantes LP</h3>
+                    </div>
+                </article>
+
+                <!-- FA Cup 1958 -->
+                <article class="video-card">
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="https://videos.footballia.net/uploads/video/source_file/2582/FA_Cup_1958_Final_-_Bolton_Wanderers_vs__Manchester_United.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <span class="tag">FA CUP FINAL 1958</span>
+                        <h3>Bolton vs Manchester United</h3>
+                    </div>
+                </article>
+
+                <!-- Man Utd vs Arsenal 1979 -->
+                <article class="video-card">
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="https://videos.footballia.net/uploads/video/source_file/15522/1978-79_Man_Utd_-_Arsenal__Cup_Final_.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <span class="tag">CUP FINAL 1979</span>
+                        <h3>Manchester United vs Arsenal</h3>
+                    </div>
+                </article>
+
+                <!-- Milan vs Man Utd 1969 -->
+                <article class="video-card">
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="https://videos.footballia.net/uploads/video/source_file/2493/1968-69_Milan_-_Man_Utd.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <span class="tag">COPA EUROPA 68/69</span>
+                        <h3>AC Milan vs Manchester United</h3>
+                    </div>
+                </article>
+
+                <!-- Liverpool vs Man Utd 1977 -->
+                <article class="video-card">
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="https://videos.footballia.net/uploads/video/source_file/223/1977LivUtdFA.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <span class="tag">FA CUP 1977</span>
+                        <h3>Liverpool vs Manchester United</h3>
+                    </div>
+                </article>
+
+                <!-- Man Utd vs WBA 1978 -->
+                <article class="video-card">
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="https://videos.footballia.net/uploads/video/source_file/82934/1978_12_30_Manchester_United_V_Wba_Full_Match_Norweigan__1_-1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <span class="tag">FIRST DIVISION 1978</span>
+                        <h3>Man. United vs West Bromwich</h3>
+                    </div>
+                </article>
+
+                <!-- Saint Etienne vs Man Utd 1977 -->
+                <article class="video-card">
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="https://videos2.footballia.net/uploads/video/source_file/7617/1977-09-14_SAINT_ETIENNE_-_MANCHESTER_U.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <span class="tag">RECOPA EUROPA 1977</span>
+                        <h3>Saint Étienne vs Man. United</h3>
+                    </div>
+                </article>
+
+                <!-- FA Cup 1976 Final -->
+                <article class="video-card">
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="https://videos.footballia.net/uploads/video/source_file/215/1975-76_Final_FA_Cup_-_Manchester_United_-_Southampton_00_02_17-02_00_46.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <span class="tag">FA CUP FINAL 1976</span>
+                        <h3>Man. United vs Southampton</h3>
+                    </div>
+                </article>
+
+                <!-- Man Utd vs Spurs 1980 -->
+                <article class="video-card">
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="https://videos.footballia.net/uploads/video/source_file/87202/1980-01-09_Manchester_United_V_Spurs___Fa_Cup_3Rd_Round_Replay_Full_Match-1.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <span class="tag">FA CUP 1980</span>
+                        <h3>Man. United vs Spurs (Replay)</h3>
+                    </div>
+                </article>
+
+                <!-- Widzew vs Man Utd 1980 P1 -->
+                <article class="video-card">
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="https://videos2.footballia.net/uploads/video/source_file/73798/1980WidUtd_1st.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <span class="tag">UEFA CUP 1980</span>
+                        <h3>Widzew Łódź vs Man. United (P1)</h3>
+                    </div>
+                </article>
+
+                <!-- Widzew vs Man Utd 1980 P2 -->
+                <article class="video-card">
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="https://videos2.footballia.net/uploads/video/source_file/73799/1980WidUtd_2nd.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <span class="tag">UEFA CUP 1980</span>
+                        <h3>Widzew Łódź vs Man. United (P2)</h3>
+                    </div>
+                </article>
+
+                <!-- Liverpool vs Man Utd 1983 LC P1 -->
+                <article class="video-card">
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="https://videos.footballia.net/uploads/video/source_file/47870/1983LivUtdLC_1st.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <span class="tag">LEAGUE CUP 1983</span>
+                        <h3>Liverpool vs Man. United (P1)</h3>
+                    </div>
+                </article>
+
+                <!-- Liverpool vs Man Utd 1983 LC P2 -->
+                <article class="video-card">
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="https://videos.footballia.net/uploads/video/source_file/47871/1983LivUtdLC_2nd.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <span class="tag">LEAGUE CUP 1983</span>
+                        <h3>Liverpool vs Man. United (P2)</h3>
+                    </div>
+                </article>
+
+                <!-- Arsenal vs Man Utd 1982 -->
+                <article class="video-card">
+                    <div class="video-container">
+                        <video controls preload="metadata">
+                            <source src="https://videos.footballia.net/uploads/video/source_file/57604/1982_Arsenal_-_Man_Utd__Cup_.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="video-info">
+                        <span class="tag">FA CUP 1982</span>
+                        <h3>Arsenal vs Manchester United (1982)</h3>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section id="equipos" class="section-container bg-dark-alt">
+            <h2 class="section-title">Clubes <span>Elite</span></h2>
+            <div class="teams-grid">
+                <div class="team-shield"><img src="https://cdn-icons-png.flaticon.com/512/824/824727.png" alt="Real Madrid"><span>Real Madrid</span></div>
+                <div class="team-shield"><img src="https://cdn-icons-png.flaticon.com/512/824/824741.png" alt="Barca"><span>FC Barcelona</span></div>
+                <div class="team-shield"><img src="https://cdn-icons-png.flaticon.com/512/824/824719.png" alt="Man City"><span>Man. City</span></div>
+                <div class="team-shield"><img src="https://cdn-icons-png.flaticon.com/512/824/824716.png" alt="Liverpool"><span>Liverpool</span></div>
+                <div class="team-shield"><img src="https://cdn-icons-png.flaticon.com/512/824/824712.png" alt="Bayern"><span>Bayern</span></div>
+                <div class="team-shield"><img src="https://cdn-icons-png.flaticon.com/512/824/824738.png" alt="PSG"><span>PSG</span></div>
+            </div>
+        </section>
+
+        <section id="tabla" class="section-container">
+            <h2 class="section-title">Tabla de <span>Posiciones</span></h2>
+            <div class="table-wrapper">
+                <table class="stats-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Equipo</th>
+                            <th>PJ</th>
+                            <th>DG</th>
+                            <th>Pts</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="top-row">
+                            <td>1</td>
+                            <td class="team-cell"><img src="https://cdn-icons-png.flaticon.com/512/824/824727.png" class="mini-logo"> Real Madrid</td>
+                            <td>24</td>
+                            <td>+32</td>
+                            <td class="pts">61</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td class="team-cell"><img src="https://cdn-icons-png.flaticon.com/512/824/824719.png" class="mini-logo"> Man. City</td>
+                            <td>24</td>
+                            <td>+28</td>
+                            <td class="pts">58</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="logo">FUTBOL<span>GOL</span></div>
+                <p>La fuente #1 de información futbolística.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Navegación</h4>
+                <a href="#inicio">Inicio</a>
+                <a href="#noticias">Noticias</a>
+                <a href="#tabla">Estadísticas</a>
+            </div>
+            <div class="footer-social">
+                <h4>Síguenos</h4>
+                <div class="social-icons"><i class="fab fa-twitter"></i> <i class="fab fa-instagram"></i> <i class="fab fa-youtube"></i></div>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
