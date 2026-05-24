@@ -3,89 +3,392 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Futbol Gol | Elite Football Hub</title>
+    <title>FutbolGol | Elite Football Hub</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Google Fonts para un look premium -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
-    <header class="main-header">
+    <!-- LOADER -->
+    <div class="loader" id="loader">
+        <div class="loader-inner">
+            <div class="loader-ball"></div>
+            <p>FUTBOL<span>GOL</span></p>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header class="main-header" id="main-header">
         <nav class="navbar" aria-label="Navegación principal">
             <div class="logo">FUTBOL<span>GOL</span></div>
             <ul class="nav-links" id="nav-links">
                 <li><a href="#inicio" class="nav-item active">Inicio</a></li>
+                <li><a href="#en-vivo" class="nav-item">En Vivo</a></li>
                 <li><a href="#noticias" class="nav-item">Noticias</a></li>
                 <li><a href="#partidos" class="nav-item">Partidos</a></li>
+                <li><a href="#jugadores" class="nav-item">Jugadores</a></li>
                 <li><a href="#archivo" class="nav-item">Archivo</a></li>
-                <li><a href="#equipos" class="nav-item">Equipos</a></li>
                 <li><a href="#tabla" class="nav-item">Tabla</a></li>
             </ul>
-            <button class="menu-toggle" id="mobile-menu" aria-label="Abrir menú">
-                <i class="fas fa-bars"></i>
-            </button>
+            <div class="nav-actions">
+                <button class="btn-search" id="search-toggle" aria-label="Buscar"><i class="fas fa-search"></i></button>
+                <button class="menu-toggle" id="mobile-menu" aria-label="Abrir menú"><i class="fas fa-bars"></i></button>
+            </div>
         </nav>
+        <!-- Search Bar -->
+        <div class="search-bar" id="search-bar">
+            <input type="text" placeholder="Buscar equipos, jugadores, noticias..." id="search-input">
+            <button id="search-close"><i class="fas fa-times"></i></button>
+        </div>
     </header>
 
     <main>
+        <!-- HERO -->
         <section id="inicio" class="hero">
             <div class="hero-overlay"></div>
-            <div class="hero-content">
-                <span class="badge">Temporada 2024/25</span>
+            <div class="hero-particles" id="particles"></div>
+            <div class="hero-content" data-aos="fade-right">
+                <span class="badge pulse"><i class="fas fa-circle"></i> Temporada 2025/26</span>
                 <h1>Toda la pasión del fútbol <br><span class="highlight">en un solo lugar</span></h1>
                 <p>Análisis profundo, resultados en tiempo real y la cobertura más completa del deporte rey.</p>
                 <div class="hero-btns">
-                    <a href="#partidos" class="btn btn-primary">Ver Partidos</a>
+                    <a href="#en-vivo" class="btn btn-primary"><i class="fas fa-play"></i> Ver En Vivo</a>
                     <a href="#noticias" class="btn btn-outline">Noticias</a>
                 </div>
+                <div class="hero-stats">
+                    <div class="hero-stat"><span class="stat-num" data-target="38">0</span><span class="stat-label">Jornadas</span></div>
+                    <div class="hero-stat"><span class="stat-num" data-target="20">0</span><span class="stat-label">Equipos</span></div>
+                    <div class="hero-stat"><span class="stat-num" data-target="1024">0</span><span class="stat-label">Goles</span></div>
+                </div>
             </div>
-            <div class="next-match-card">
-                <h4>Próximo Evento</h4>
+            <div class="next-match-card" data-aos="fade-left">
+                <div class="match-card-header"><i class="fas fa-clock"></i> Próximo Partido</div>
+                <div class="match-teams">
+                    <div class="match-team">
+                        <img src="https://cdn-icons-png.flaticon.com/512/824/824727.png" alt="Real Madrid">
+                        <span>Real Madrid</span>
+                    </div>
+                    <div class="match-vs">VS</div>
+                    <div class="match-team">
+                        <img src="https://cdn-icons-png.flaticon.com/512/824/824741.png" alt="Barcelona">
+                        <span>Barcelona</span>
+                    </div>
+                </div>
                 <div class="countdown" id="countdown">Cargando...</div>
+                <div class="match-meta"><i class="fas fa-map-marker-alt"></i> Santiago Bernabéu</div>
             </div>
         </section>
 
-        <section id="noticias" class="section-container">
+        <!-- TICKER -->
+        <div class="ticker-wrap">
+            <div class="ticker-label"><i class="fas fa-bolt"></i> ÚLTIMAS</div>
+            <div class="ticker-content">
+                <div class="ticker-track" id="ticker-track">
+                    <span>⚽ Real Madrid 3-1 Atlético de Madrid &nbsp;|&nbsp;</span>
+                    <span>⚽ Manchester City 2-2 Arsenal &nbsp;|&nbsp;</span>
+                    <span>⚽ PSG 4-0 Lyon &nbsp;|&nbsp;</span>
+                    <span>⚽ Bayern 3-0 Dortmund &nbsp;|&nbsp;</span>
+                    <span>⚽ Juventus 1-2 Inter &nbsp;|&nbsp;</span>
+                    <span>⚽ Liverpool 2-1 Chelsea &nbsp;|&nbsp;</span>
+                    <span>⚽ Barcelona 5-1 Sevilla &nbsp;|&nbsp;</span>
+                    <span>⚽ Real Madrid 3-1 Atlético de Madrid &nbsp;|&nbsp;</span>
+                    <span>⚽ Manchester City 2-2 Arsenal &nbsp;|&nbsp;</span>
+                    <span>⚽ PSG 4-0 Lyon &nbsp;|&nbsp;</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- EN VIVO -->
+        <section id="en-vivo" class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Partidos <span>En Vivo</span></h2>
+                <span class="live-badge"><i class="fas fa-circle"></i> 3 en curso</span>
+            </div>
+            <div class="live-grid">
+                <div class="live-card">
+                    <div class="live-indicator"><i class="fas fa-circle"></i> EN VIVO</div>
+                    <div class="live-competition">La Liga · Min 67'</div>
+                    <div class="live-match">
+                        <div class="live-team">
+                            <img src="https://cdn-icons-png.flaticon.com/512/824/824727.png" alt="Real Madrid">
+                            <span>Real Madrid</span>
+                        </div>
+                        <div class="live-score">
+                            <span class="score-num">2</span>
+                            <span class="score-sep">-</span>
+                            <span class="score-num">1</span>
+                        </div>
+                        <div class="live-team">
+                            <img src="https://cdn-icons-png.flaticon.com/512/824/824741.png" alt="Barcelona">
+                            <span>Barcelona</span>
+                        </div>
+                    </div>
+                    <div class="live-events">
+                        <div class="event"><i class="fas fa-futbol"></i> Mbappé 23' · 45'</div>
+                        <div class="event"><i class="fas fa-futbol"></i> Yamal 58'</div>
+                    </div>
+                    <a href="#" class="btn-live">Ver Estadísticas</a>
+                </div>
+                <div class="live-card">
+                    <div class="live-indicator"><i class="fas fa-circle"></i> EN VIVO</div>
+                    <div class="live-competition">Premier League · Min 34'</div>
+                    <div class="live-match">
+                        <div class="live-team">
+                            <img src="https://cdn-icons-png.flaticon.com/512/824/824719.png" alt="Man City">
+                            <span>Man. City</span>
+                        </div>
+                        <div class="live-score">
+                            <span class="score-num">1</span>
+                            <span class="score-sep">-</span>
+                            <span class="score-num">0</span>
+                        </div>
+                        <div class="live-team">
+                            <img src="https://cdn-icons-png.flaticon.com/512/824/824716.png" alt="Liverpool">
+                            <span>Liverpool</span>
+                        </div>
+                    </div>
+                    <div class="live-events">
+                        <div class="event"><i class="fas fa-futbol"></i> Haaland 12'</div>
+                    </div>
+                    <a href="#" class="btn-live">Ver Estadísticas</a>
+                </div>
+                <div class="live-card">
+                    <div class="live-indicator"><i class="fas fa-circle"></i> EN VIVO</div>
+                    <div class="live-competition">Champions League · Min 78'</div>
+                    <div class="live-match">
+                        <div class="live-team">
+                            <img src="https://cdn-icons-png.flaticon.com/512/824/824712.png" alt="Bayern">
+                            <span>Bayern</span>
+                        </div>
+                        <div class="live-score">
+                            <span class="score-num">3</span>
+                            <span class="score-sep">-</span>
+                            <span class="score-num">2</span>
+                        </div>
+                        <div class="live-team">
+                            <img src="https://cdn-icons-png.flaticon.com/512/824/824738.png" alt="PSG">
+                            <span>PSG</span>
+                        </div>
+                    </div>
+                    <div class="live-events">
+                        <div class="event"><i class="fas fa-futbol"></i> Kane 34' · 67'</div>
+                        <div class="event"><i class="fas fa-futbol"></i> Müller 71'</div>
+                    </div>
+                    <a href="#" class="btn-live">Ver Estadísticas</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTICIAS -->
+        <section id="noticias" class="section-container bg-dark-alt">
             <div class="section-header">
                 <h2 class="section-title">Noticias <span>Destacadas</span></h2>
-                <a href="#" class="view-all">Ver todas</a>
+                <a href="#" class="view-all">Ver todas <i class="fas fa-arrow-right"></i></a>
             </div>
             <div class="news-grid">
-                <!-- Card 1 -->
-                <article class="news-card">
+                <article class="news-card featured">
                     <div class="news-img-container">
-                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=800" alt="Estadio" loading="lazy">
+                        <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&q=80&w=1200" alt="Estadio" loading="lazy">
+                        <div class="news-overlay"></div>
+                        <span class="tag tag-featured">MERCADO</span>
                     </div>
                     <div class="news-info">
-                        <span class="tag">MERCADO</span>
-                        <h3>Fichaje Bomba en Europa</h3>
-                        <p>Los grandes clubes se pelean por la nueva estrella sudamericana que brilla en el torneo.</p>
+                        <div class="news-meta"><i class="fas fa-calendar"></i> 24 Mayo 2026 &nbsp;·&nbsp; <i class="fas fa-clock"></i> 5 min lectura</div>
+                        <h3>Fichaje Bomba: La nueva estrella que revolucionará Europa</h3>
+                        <p>Los grandes clubes se pelean por el talento sudamericano que ha deslumbrado en el torneo continental con 18 goles en 12 partidos.</p>
                         <a href="#" class="read-more">Leer más <i class="fas fa-chevron-right"></i></a>
                     </div>
                 </article>
-                <!-- Card 2 -->
                 <article class="news-card">
                     <div class="news-img-container">
                         <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&q=80&w=800" alt="Balón" loading="lazy">
+                        <span class="tag">CHAMPIONS</span>
                     </div>
                     <div class="news-info">
-                        <span class="tag">CHAMPIONS</span>
-                        <h3>Noche de Remontadas</h3>
+                        <div class="news-meta"><i class="fas fa-calendar"></i> 23 Mayo 2026</div>
+                        <h3>Noche de Remontadas en la Champions</h3>
                         <p>Resumen épico de la jornada en la máxima competición europea.</p>
                         <a href="#" class="read-more">Leer más <i class="fas fa-chevron-right"></i></a>
                     </div>
                 </article>
+                <article class="news-card">
+                    <div class="news-img-container">
+                        <img src="https://images.unsplash.com/photo-1543326727-cf6c39e8f84c?auto=format&fit=crop&q=80&w=800" alt="Jugador" loading="lazy">
+                        <span class="tag">LA LIGA</span>
+                    </div>
+                    <div class="news-info">
+                        <div class="news-meta"><i class="fas fa-calendar"></i> 22 Mayo 2026</div>
+                        <h3>El Clásico: Análisis táctico completo</h3>
+                        <p>Desglosamos cada jugada del partido más esperado de la temporada.</p>
+                        <a href="#" class="read-more">Leer más <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </article>
+                <article class="news-card">
+                    <div class="news-img-container">
+                        <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&q=80&w=800" alt="Copa" loading="lazy">
+                        <span class="tag">PREMIER</span>
+                    </div>
+                    <div class="news-info">
+                        <div class="news-meta"><i class="fas fa-calendar"></i> 21 Mayo 2026</div>
+                        <h3>Premier League: La batalla por el título</h3>
+                        <p>Solo 3 puntos separan a los dos grandes en la recta final de la temporada.</p>
+                        <a href="#" class="read-more">Leer más <i class="fas fa-chevron-right"></i></a>
+                    </div>
+                </article>
             </div>
         </section>
 
-        <section id="archivo" class="section-container bg-dark-alt">
+        <!-- PARTIDOS PRÓXIMOS -->
+        <section id="partidos" class="section-container">
+            <div class="section-header">
+                <h2 class="section-title">Próximos <span>Partidos</span></h2>
+                <div class="filter-tabs">
+                    <button class="filter-tab active" data-filter="all">Todos</button>
+                    <button class="filter-tab" data-filter="laliga">La Liga</button>
+                    <button class="filter-tab" data-filter="premier">Premier</button>
+                    <button class="filter-tab" data-filter="champions">Champions</button>
+                </div>
+            </div>
+            <div class="fixtures-list" id="fixtures-list">
+                <div class="fixture-item" data-league="laliga">
+                    <div class="fixture-date"><span class="f-day">SAB</span><span class="f-num">25</span><span class="f-month">MAY</span></div>
+                    <div class="fixture-league"><img src="https://cdn-icons-png.flaticon.com/512/824/824727.png" alt=""> La Liga</div>
+                    <div class="fixture-match">
+                        <span class="f-team">Real Madrid</span>
+                        <span class="f-time">20:00</span>
+                        <span class="f-team right">Sevilla</span>
+                    </div>
+                    <div class="fixture-venue"><i class="fas fa-map-marker-alt"></i> Bernabéu</div>
+                </div>
+                <div class="fixture-item" data-league="premier">
+                    <div class="fixture-date"><span class="f-day">DOM</span><span class="f-num">26</span><span class="f-month">MAY</span></div>
+                    <div class="fixture-league"><img src="https://cdn-icons-png.flaticon.com/512/824/824719.png" alt=""> Premier League</div>
+                    <div class="fixture-match">
+                        <span class="f-team">Man. City</span>
+                        <span class="f-time">17:30</span>
+                        <span class="f-team right">Arsenal</span>
+                    </div>
+                    <div class="fixture-venue"><i class="fas fa-map-marker-alt"></i> Etihad Stadium</div>
+                </div>
+                <div class="fixture-item" data-league="champions">
+                    <div class="fixture-date"><span class="f-day">MIÉ</span><span class="f-num">28</span><span class="f-month">MAY</span></div>
+                    <div class="fixture-league"><img src="https://cdn-icons-png.flaticon.com/512/824/824712.png" alt=""> Champions League</div>
+                    <div class="fixture-match">
+                        <span class="f-team">Bayern</span>
+                        <span class="f-time">21:00</span>
+                        <span class="f-team right">Barcelona</span>
+                    </div>
+                    <div class="fixture-venue"><i class="fas fa-map-marker-alt"></i> Allianz Arena</div>
+                </div>
+                <div class="fixture-item" data-league="laliga">
+                    <div class="fixture-date"><span class="f-day">SAB</span><span class="f-num">01</span><span class="f-month">JUN</span></div>
+                    <div class="fixture-league"><img src="https://cdn-icons-png.flaticon.com/512/824/824741.png" alt=""> La Liga</div>
+                    <div class="fixture-match">
+                        <span class="f-team">Barcelona</span>
+                        <span class="f-time">21:00</span>
+                        <span class="f-team right">Atlético</span>
+                    </div>
+                    <div class="fixture-venue"><i class="fas fa-map-marker-alt"></i> Camp Nou</div>
+                </div>
+                <div class="fixture-item" data-league="premier">
+                    <div class="fixture-date"><span class="f-day">DOM</span><span class="f-num">02</span><span class="f-month">JUN</span></div>
+                    <div class="fixture-league"><img src="https://cdn-icons-png.flaticon.com/512/824/824716.png" alt=""> Premier League</div>
+                    <div class="fixture-match">
+                        <span class="f-team">Liverpool</span>
+                        <span class="f-time">16:00</span>
+                        <span class="f-team right">Chelsea</span>
+                    </div>
+                    <div class="fixture-venue"><i class="fas fa-map-marker-alt"></i> Anfield</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JUGADORES DESTACADOS -->
+        <section id="jugadores" class="section-container bg-dark-alt">
+            <div class="section-header">
+                <h2 class="section-title">Jugadores <span>Destacados</span></h2>
+                <a href="#" class="view-all">Ver todos <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="players-grid">
+                <div class="player-card">
+                    <div class="player-rank">#1</div>
+                    <div class="player-avatar">
+                        <img src="https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&q=80&w=400" alt="Jugador 1">
+                    </div>
+                    <div class="player-info">
+                        <h3>Kylian Mbappé</h3>
+                        <span class="player-club"><img src="https://cdn-icons-png.flaticon.com/512/824/824727.png" alt=""> Real Madrid</span>
+                        <div class="player-stats">
+                            <div class="p-stat"><span class="p-val">28</span><span class="p-lbl">Goles</span></div>
+                            <div class="p-stat"><span class="p-val">12</span><span class="p-lbl">Asist.</span></div>
+                            <div class="p-stat"><span class="p-val">34</span><span class="p-lbl">PJ</span></div>
+                        </div>
+                        <div class="player-bar"><div class="bar-fill" style="width:92%"></div></div>
+                        <span class="player-rating">9.2</span>
+                    </div>
+                </div>
+                <div class="player-card">
+                    <div class="player-rank">#2</div>
+                    <div class="player-avatar">
+                        <img src="https://images.unsplash.com/photo-1560272564-c83b66b1ad12?auto=format&fit=crop&q=80&w=400" alt="Jugador 2">
+                    </div>
+                    <div class="player-info">
+                        <h3>Erling Haaland</h3>
+                        <span class="player-club"><img src="https://cdn-icons-png.flaticon.com/512/824/824719.png" alt=""> Man. City</span>
+                        <div class="player-stats">
+                            <div class="p-stat"><span class="p-val">31</span><span class="p-lbl">Goles</span></div>
+                            <div class="p-stat"><span class="p-val">7</span><span class="p-lbl">Asist.</span></div>
+                            <div class="p-stat"><span class="p-val">33</span><span class="p-lbl">PJ</span></div>
+                        </div>
+                        <div class="player-bar"><div class="bar-fill" style="width:95%"></div></div>
+                        <span class="player-rating">9.5</span>
+                    </div>
+                </div>
+                <div class="player-card">
+                    <div class="player-rank">#3</div>
+                    <div class="player-avatar">
+                        <img src="https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&q=80&w=400" alt="Jugador 3">
+                    </div>
+                    <div class="player-info">
+                        <h3>Lamine Yamal</h3>
+                        <span class="player-club"><img src="https://cdn-icons-png.flaticon.com/512/824/824741.png" alt=""> Barcelona</span>
+                        <div class="player-stats">
+                            <div class="p-stat"><span class="p-val">19</span><span class="p-lbl">Goles</span></div>
+                            <div class="p-stat"><span class="p-val">22</span><span class="p-lbl">Asist.</span></div>
+                            <div class="p-stat"><span class="p-val">35</span><span class="p-lbl">PJ</span></div>
+                        </div>
+                        <div class="player-bar"><div class="bar-fill" style="width:88%"></div></div>
+                        <span class="player-rating">8.8</span>
+                    </div>
+                </div>
+                <div class="player-card">
+                    <div class="player-rank">#4</div>
+                    <div class="player-avatar">
+                        <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&q=80&w=400" alt="Jugador 4">
+                    </div>
+                    <div class="player-info">
+                        <h3>Mohamed Salah</h3>
+                        <span class="player-club"><img src="https://cdn-icons-png.flaticon.com/512/824/824716.png" alt=""> Liverpool</span>
+                        <div class="player-stats">
+                            <div class="p-stat"><span class="p-val">24</span><span class="p-lbl">Goles</span></div>
+                            <div class="p-stat"><span class="p-val">15</span><span class="p-lbl">Asist.</span></div>
+                            <div class="p-stat"><span class="p-val">36</span><span class="p-lbl">PJ</span></div>
+                        </div>
+                        <div class="player-bar"><div class="bar-fill" style="width:90%"></div></div>
+                        <span class="player-rating">9.0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARCHIVO HISTÓRICO -->
+        <section id="archivo" class="section-container">
             <div class="section-header">
                 <h2 class="section-title">Archivo <span>Histórico</span></h2>
                 <p class="section-subtitle">Revive los encuentros legendarios en alta definición.</p>
             </div>
             <div class="video-grid">
-                <!-- Real Madrid vs River -->
                 <article class="video-card">
                     <div class="video-container">
                         <video controls preload="metadata">
@@ -97,8 +400,6 @@
                         <h3>Real Madrid vs River Plate (2003)</h3>
                     </div>
                 </article>
-
-                <!-- Man Utd vs Estudiantes -->
                 <article class="video-card">
                     <div class="video-container">
                         <video controls preload="metadata">
@@ -110,8 +411,6 @@
                         <h3>Man. United vs Estudiantes LP</h3>
                     </div>
                 </article>
-
-                <!-- FA Cup 1958 -->
                 <article class="video-card">
                     <div class="video-container">
                         <video controls preload="metadata">
@@ -123,8 +422,6 @@
                         <h3>Bolton vs Manchester United</h3>
                     </div>
                 </article>
-
-                <!-- Man Utd vs Arsenal 1979 -->
                 <article class="video-card">
                     <div class="video-container">
                         <video controls preload="metadata">
@@ -136,8 +433,6 @@
                         <h3>Manchester United vs Arsenal</h3>
                     </div>
                 </article>
-
-                <!-- Milan vs Man Utd 1969 -->
                 <article class="video-card">
                     <div class="video-container">
                         <video controls preload="metadata">
@@ -149,8 +444,6 @@
                         <h3>AC Milan vs Manchester United</h3>
                     </div>
                 </article>
-
-                <!-- Liverpool vs Man Utd 1977 -->
                 <article class="video-card">
                     <div class="video-container">
                         <video controls preload="metadata">
@@ -162,8 +455,6 @@
                         <h3>Liverpool vs Manchester United</h3>
                     </div>
                 </article>
-
-                <!-- Man Utd vs WBA 1978 -->
                 <article class="video-card">
                     <div class="video-container">
                         <video controls preload="metadata">
@@ -175,8 +466,6 @@
                         <h3>Man. United vs West Bromwich</h3>
                     </div>
                 </article>
-
-                <!-- Saint Etienne vs Man Utd 1977 -->
                 <article class="video-card">
                     <div class="video-container">
                         <video controls preload="metadata">
@@ -188,8 +477,6 @@
                         <h3>Saint Étienne vs Man. United</h3>
                     </div>
                 </article>
-
-                <!-- FA Cup 1976 Final -->
                 <article class="video-card">
                     <div class="video-container">
                         <video controls preload="metadata">
@@ -201,8 +488,6 @@
                         <h3>Man. United vs Southampton</h3>
                     </div>
                 </article>
-
-                <!-- Man Utd vs Spurs 1980 -->
                 <article class="video-card">
                     <div class="video-container">
                         <video controls preload="metadata">
@@ -214,8 +499,6 @@
                         <h3>Man. United vs Spurs (Replay)</h3>
                     </div>
                 </article>
-
-                <!-- Widzew vs Man Utd 1980 P1 -->
                 <article class="video-card">
                     <div class="video-container">
                         <video controls preload="metadata">
@@ -227,8 +510,6 @@
                         <h3>Widzew Łódź vs Man. United (P1)</h3>
                     </div>
                 </article>
-
-                <!-- Widzew vs Man Utd 1980 P2 -->
                 <article class="video-card">
                     <div class="video-container">
                         <video controls preload="metadata">
@@ -240,8 +521,6 @@
                         <h3>Widzew Łódź vs Man. United (P2)</h3>
                     </div>
                 </article>
-
-                <!-- Liverpool vs Man Utd 1983 LC P1 -->
                 <article class="video-card">
                     <div class="video-container">
                         <video controls preload="metadata">
@@ -253,8 +532,6 @@
                         <h3>Liverpool vs Man. United (P1)</h3>
                     </div>
                 </article>
-
-                <!-- Liverpool vs Man Utd 1983 LC P2 -->
                 <article class="video-card">
                     <div class="video-container">
                         <video controls preload="metadata">
@@ -266,8 +543,6 @@
                         <h3>Liverpool vs Man. United (P2)</h3>
                     </div>
                 </article>
-
-                <!-- Arsenal vs Man Utd 1982 -->
                 <article class="video-card">
                     <div class="video-container">
                         <video controls preload="metadata">
@@ -282,6 +557,7 @@
             </div>
         </section>
 
+        <!-- EQUIPOS -->
         <section id="equipos" class="section-container bg-dark-alt">
             <h2 class="section-title">Clubes <span>Elite</span></h2>
             <div class="teams-grid">
@@ -294,8 +570,16 @@
             </div>
         </section>
 
+        <!-- TABLA DE POSICIONES -->
         <section id="tabla" class="section-container">
-            <h2 class="section-title">Tabla de <span>Posiciones</span></h2>
+            <div class="section-header">
+                <h2 class="section-title">Tabla de <span>Posiciones</span></h2>
+                <div class="filter-tabs">
+                    <button class="filter-tab active">La Liga</button>
+                    <button class="filter-tab">Premier</button>
+                    <button class="filter-tab">Champions</button>
+                </div>
+            </div>
             <div class="table-wrapper">
                 <table class="stats-table">
                     <thead>
@@ -303,49 +587,123 @@
                             <th>#</th>
                             <th>Equipo</th>
                             <th>PJ</th>
+                            <th>G</th>
+                            <th>E</th>
+                            <th>P</th>
+                            <th>GF</th>
+                            <th>GC</th>
                             <th>DG</th>
                             <th>Pts</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr class="top-row">
-                            <td>1</td>
+                        <tr class="top-row champions-zone">
+                            <td><span class="pos-badge champions">1</span></td>
                             <td class="team-cell"><img src="https://cdn-icons-png.flaticon.com/512/824/824727.png" class="mini-logo"> Real Madrid</td>
-                            <td>24</td>
-                            <td>+32</td>
-                            <td class="pts">61</td>
+                            <td>36</td><td>19</td><td>4</td><td>3</td><td>68</td><td>36</td>
+                            <td>+32</td><td class="pts">61</td>
+                        </tr>
+                        <tr class="champions-zone">
+                            <td><span class="pos-badge champions">2</span></td>
+                            <td class="team-cell"><img src="https://cdn-icons-png.flaticon.com/512/824/824741.png" class="mini-logo"> FC Barcelona</td>
+                            <td>36</td><td>18</td><td>4</td><td>4</td><td>72</td><td>44</td>
+                            <td>+28</td><td class="pts">58</td>
+                        </tr>
+                        <tr class="champions-zone">
+                            <td><span class="pos-badge champions">3</span></td>
+                            <td class="team-cell"><img src="https://cdn-icons-png.flaticon.com/512/824/824719.png" class="mini-logo"> Man. City</td>
+                            <td>36</td><td>17</td><td>5</td><td>4</td><td>65</td><td>38</td>
+                            <td>+27</td><td class="pts">56</td>
                         </tr>
                         <tr>
-                            <td>2</td>
-                            <td class="team-cell"><img src="https://cdn-icons-png.flaticon.com/512/824/824719.png" class="mini-logo"> Man. City</td>
-                            <td>24</td>
-                            <td>+28</td>
-                            <td class="pts">58</td>
+                            <td><span class="pos-badge">4</span></td>
+                            <td class="team-cell"><img src="https://cdn-icons-png.flaticon.com/512/824/824716.png" class="mini-logo"> Liverpool</td>
+                            <td>36</td><td>16</td><td>6</td><td>4</td><td>60</td><td>35</td>
+                            <td>+25</td><td class="pts">54</td>
+                        </tr>
+                        <tr>
+                            <td><span class="pos-badge">5</span></td>
+                            <td class="team-cell"><img src="https://cdn-icons-png.flaticon.com/512/824/824712.png" class="mini-logo"> Bayern</td>
+                            <td>36</td><td>15</td><td>5</td><td>6</td><td>58</td><td>40</td>
+                            <td>+18</td><td class="pts">50</td>
+                        </tr>
+                        <tr>
+                            <td><span class="pos-badge">6</span></td>
+                            <td class="team-cell"><img src="https://cdn-icons-png.flaticon.com/512/824/824738.png" class="mini-logo"> PSG</td>
+                            <td>36</td><td>14</td><td>6</td><td>6</td><td>55</td><td>42</td>
+                            <td>+13</td><td class="pts">48</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
+            <div class="table-legend">
+                <span class="legend-item"><span class="legend-dot champions"></span> Zona Champions</span>
+                <span class="legend-item"><span class="legend-dot europa"></span> Zona Europa</span>
+                <span class="legend-item"><span class="legend-dot relegation"></span> Descenso</span>
+            </div>
+        </section>
+
+        <!-- NEWSLETTER -->
+        <section class="newsletter-section">
+            <div class="newsletter-content">
+                <div class="newsletter-text">
+                    <h2>¿No quieres perderte nada?</h2>
+                    <p>Suscríbete y recibe las últimas noticias, resultados y análisis directamente en tu correo.</p>
+                </div>
+                <form class="newsletter-form" id="newsletter-form">
+                    <input type="email" placeholder="tu@email.com" required>
+                    <button type="submit" class="btn btn-primary">Suscribirme</button>
+                </form>
+            </div>
         </section>
     </main>
 
+    <!-- FOOTER -->
     <footer class="main-footer">
         <div class="footer-grid">
             <div class="footer-brand">
                 <div class="logo">FUTBOL<span>GOL</span></div>
-                <p>La fuente #1 de información futbolística.</p>
+                <p>La fuente #1 de información futbolística. Cobertura completa de las mejores ligas del mundo.</p>
+                <div class="social-icons">
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+                </div>
             </div>
             <div class="footer-links">
                 <h4>Navegación</h4>
                 <a href="#inicio">Inicio</a>
+                <a href="#en-vivo">En Vivo</a>
                 <a href="#noticias">Noticias</a>
+                <a href="#partidos">Partidos</a>
+                <a href="#jugadores">Jugadores</a>
                 <a href="#tabla">Estadísticas</a>
             </div>
-            <div class="footer-social">
-                <h4>Síguenos</h4>
-                <div class="social-icons"><i class="fab fa-twitter"></i> <i class="fab fa-instagram"></i> <i class="fab fa-youtube"></i></div>
+            <div class="footer-links">
+                <h4>Ligas</h4>
+                <a href="#">La Liga</a>
+                <a href="#">Premier League</a>
+                <a href="#">Champions League</a>
+                <a href="#">Serie A</a>
+                <a href="#">Bundesliga</a>
+            </div>
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos de Uso</a>
+                <a href="#">Cookies</a>
+                <a href="#">Contacto</a>
             </div>
         </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 FutbolGol. Todos los derechos reservados.</p>
+        </div>
     </footer>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="back-to-top" aria-label="Volver arriba"><i class="fas fa-chevron-up"></i></button>
+
     <script src="script.js"></script>
 </body>
 </html>
